@@ -9,8 +9,8 @@
   <link rel="icon" href="img/emblema.png">
 
   <meta property="og:title" content="Hikari — Desafios reais, ameaças ocultas">
-  <meta property="og:description" content="Threat hunting gamificado: investigação num SIEM real, evidências por fases e respostas conferidas antes de cada prova.">
-  <meta property="og:image" content="img/produto/desafios.jpg">
+  <meta property="og:description" content="Threat hunting gamificado: investigação num SIEM real, com evidências liberadas por fases.">
+  <meta property="og:image" content="https://hikari-edu.github.io/logo3d.png">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
 
@@ -29,8 +29,6 @@
   <link rel="preload" as="image" href="img/lamina.png">
 
   <style>
-    /* Mesmos tokens, fontes e formas da plataforma (hikari_plugin/assets/tokens.css):
-       quem sai desta página e entra numa prova reconhece o mesmo produto. */
     :root {
       --fundo: #05080d;
       --superficie: #0c121b;
@@ -148,7 +146,7 @@
     .icone--contato { color: var(--sobre-primaria); background: var(--primaria); margin-left: 0.45rem; }
     .icone--contato:hover { color: var(--sobre-primaria); background: var(--primaria-forte); }
 
-    /* ─── Capa: a mesma composição da entrada da plataforma ─── */
+    /* ─── Capa ─── */
     .capa { padding-block: clamp(3rem, 7vw, 5.5rem) clamp(3.5rem, 7vw, 6rem); overflow: hidden; }
     .capa::before {
       content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
@@ -201,58 +199,17 @@
     .proposta-lados strong { display: block; color: var(--texto); font: 600 1rem var(--fonte-titulo); margin-bottom: 0.25rem; }
     .proposta-lados p { font-size: 0.92rem; }
 
-    /* ─── Produto ─── */
-    .abas { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.4rem; }
-    .aba {
-      font: inherit; font-size: 0.9rem; font-weight: 600; cursor: pointer;
-      color: var(--texto-2); background: transparent;
-      border: 1px solid var(--borda); border-radius: 999px;
-      padding: 0.45rem 1rem;
-      transition: color 160ms ease, background 160ms ease, border-color 160ms ease;
-    }
-    .aba:hover { color: var(--texto); border-color: var(--texto-3); }
-    .aba[aria-selected="true"] { color: var(--sobre-primaria); background: var(--primaria); border-color: var(--primaria); }
-    .tela {
-      border: 1px solid var(--borda);
-      border-radius: 10px;
-      background: var(--superficie);
-      overflow: hidden;
-      box-shadow: 0 40px 120px -60px rgba(16, 185, 129, 0.55), 0 30px 80px -50px rgba(0, 0, 0, 0.9);
-    }
-    .tela-barra { display: flex; align-items: center; gap: 0.45rem; height: 38px; padding: 0 0.9rem; border-bottom: 1px solid var(--borda); background: var(--superficie-2); }
-    .tela-barra i { width: 10px; height: 10px; border-radius: 50%; background: var(--borda); }
-    .tela-barra span { margin-left: 0.8rem; font-family: var(--mono); font-size: 0.76rem; color: var(--texto-3); }
-    .tela img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
-    .tela-legenda { display: grid; grid-template-columns: 1fr 2fr; gap: 1.4rem; margin-top: 1.6rem; }
-    [role="tabpanel"][hidden] { display: none; }
-
     /* ─── Como funciona ─── */
     .pilares { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; }
     .pilar .numero { display: block; font-family: var(--fonte-titulo); font-size: 2.3rem; font-weight: 700; line-height: 1; color: var(--ouro); margin-bottom: 1.4rem; }
     .consulta { font-family: var(--mono); font-size: 0.8rem; color: var(--primaria-forte); background: var(--fundo); border: 1px solid var(--borda); border-radius: var(--raio); padding: 0.6rem 0.75rem; margin-top: 1.1rem; overflow-x: auto; white-space: nowrap; }
 
-    /* ─── Demonstrações ─── */
-    .demos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.1rem; }
-    .demo { border: 1px solid var(--borda); border-radius: var(--raio); overflow: hidden; background: var(--superficie); }
-    .demo video { width: 100%; aspect-ratio: 16 / 9; background: #000; display: block; }
-    .demo div { padding: 1.2rem 1.4rem 1.4rem; }
-    .demo--destaque { grid-column: 1 / -1; }
-
-    /* ─── Engenharia ─── */
-    .garantias { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; }
-    .garantia { border-top: 2px solid var(--primaria); }
-
     /* ─── Provas e resultados ─── */
-    .provas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; }
+    .provas { display: grid; grid-template-columns: 1fr; gap: 1.1rem; }
     .prova .rotulo { margin-bottom: 1.2rem; }
-    .prova--destaque { border-color: rgba(212, 163, 90, 0.45); background: linear-gradient(180deg, var(--ouro-suave), var(--superficie) 70%); }
     .numeros { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.1rem; margin-top: clamp(3rem, 6vw, 4.5rem); }
     .numero-bloco strong { display: block; font-family: var(--fonte-titulo); font-weight: 700; font-size: clamp(2.3rem, 4.4vw, 3.2rem); line-height: 1; color: var(--texto); margin-bottom: 0.7rem; }
     .fonte { margin-top: 1.2rem; font-size: 0.82rem; color: var(--texto-3); }
-
-    /* ─── Implantação ─── */
-    .modos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; margin-bottom: 2.2rem; }
-
 
     /* ─── Ciência e mídia ─── */
     .registros { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; }
@@ -305,11 +262,10 @@
 
     /* ─── Larguras menores ─── */
     @media (max-width: 960px) {
-      .capa .moldura, .proposta .moldura, .time, .contato, .tela-legenda { grid-template-columns: 1fr; }
+      .capa .moldura, .proposta .moldura, .time, .contato { grid-template-columns: 1fr; }
       .lamina { display: none; }
-      .pilares, .garantias, .provas, .registros, .modos { grid-template-columns: 1fr; }
+      .pilares, .provas, .registros { grid-template-columns: 1fr; }
       .numeros { grid-template-columns: repeat(2, 1fr); }
-      .demos { grid-template-columns: 1fr; }
     }
     @media (max-width: 720px) {
       .icones .icone:not(.icone--contato):nth-child(n+4) { display: none; }
@@ -333,15 +289,6 @@
         Hikari
       </a>
       <nav class="icones" aria-label="Seções">
-        <a class="icone" href="#plataforma" data-dica="A plataforma" aria-label="A plataforma">
-          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
-        </a>
-        <a class="icone" href="#demonstracoes" data-dica="Demonstrações" aria-label="Demonstrações">
-          <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg>
-        </a>
-        <a class="icone" href="#engenharia" data-dica="Engenharia" aria-label="Engenharia">
-          <svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8.2 8 9 4.6-.8 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>
-        </a>
         <a class="icone" href="#provas" data-dica="Provas conduzidas" aria-label="Provas conduzidas">
           <svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>
         </a>
@@ -367,18 +314,17 @@
           <p class="rotulo surge">Threat hunting gamificado · ITA</p>
           <h1 class="surge">Hikari</h1>
           <p class="lema surge">Desafios reais, ameaças ocultas.</p>
-          <p class="lead surge">Competições de defesa em que cada resposta sai de uma investigação num SIEM de verdade. As evidências chegam por fases, como num incidente, e cada prova é conferida antes da largada.</p>
+          <p class="lead surge">Competições de defesa em que cada resposta sai de uma investigação num SIEM de verdade. As evidências chegam por fases, como num incidente.</p>
           <div class="acoes surge">
-            <a class="botao botao--primario" href="#plataforma">Conhecer a plataforma</a>
+            <a class="botao botao--primario" href="#como-funciona">Conhecer a plataforma</a>
             <a class="botao" href="#contato">Levar o Hikari para sua organização</a>
           </div>
           <div class="credenciais surge">
-            <span>RESEG 2025 e 2026 · Anatel</span>
-            <span>1ª Ciber Week Brisanet</span>
+            <span>RESEG 2025 · Anatel</span>
             <span>Artigo no SBSeg 2025</span>
           </div>
         </div>
-        <div class="lamina" role="img" aria-label="A espada do Hikari, a mesma arte da entrada da plataforma"></div>
+        <div class="lamina" role="img" aria-label="A espada do Hikari"></div>
       </div>
     </section>
 
@@ -387,7 +333,6 @@
         <span class="rotulo">Aplicações e publicações</span>
         <ul>
           <li>Anatel · RESEG</li>
-          <li>Brisanet</li>
           <li>SBSeg</li>
           <li>RNP · Hackers do Bem</li>
           <li>ITA</li>
@@ -400,47 +345,16 @@
         <div>
           <p class="rotulo">Pesquisa aplicada à formação</p>
           <h2 id="titulo-proposta">Da telemetria à <span>decisão verificável.</span></h2>
-          <p class="lead">O Hikari liga cada desafio a eventos que o participante pode investigar no SIEM. A organização confere as respostas antes da prova; a pesquisa examina o percurso e os limites do que os registros permitem concluir.</p>
+          <p class="lead">O Hikari liga cada desafio a eventos que o participante pode investigar no SIEM. A pesquisa examina o percurso e os limites do que os registros permitem concluir.</p>
           <div class="acoes">
-            <a class="botao botao--primario" href="#demonstracoes">Ver a investigação</a>
+            <a class="botao botao--primario" href="#como-funciona">Ver como funciona</a>
             <a class="botao" href="https://sol.sbc.org.br/index.php/sbseg/article/view/36637" target="_blank" rel="noopener">Ler o artigo publicado</a>
           </div>
         </div>
         <div class="proposta-lados">
           <div><strong>Para quem investiga</strong><p>Hipóteses, consultas e pivôs sobre evidências liberadas por fases.</p></div>
-          <div><strong>Para quem organiza</strong><p>Respostas verificadas, controle da prova e visão do progresso das equipes.</p></div>
-          <div><strong>Para quem avalia pesquisa</strong><p>Método, resultados publicados e cenários didáticos reproduzíveis para examinar as conclusões.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="plataforma">
-      <div class="moldura">
-        <div class="abertura-secao">
-          <p class="rotulo">A plataforma</p>
-          <h2>Uma arena, <span>um SIEM</span>, um placar.</h2>
-          <p class="lead">Telas reais da plataforma, capturadas na Aurora Telecom, a prova fictícia usada nas demonstrações.</p>
-        </div>
-        <div class="abas" role="tablist" aria-label="Telas da plataforma">
-          <button class="aba" role="tab" id="aba-desafios" aria-controls="tela-desafios" aria-selected="true">Desafios</button>
-          <button class="aba" role="tab" id="aba-siem" aria-controls="tela-siem" aria-selected="false" tabindex="-1">SIEM</button>
-          <button class="aba" role="tab" id="aba-placar" aria-controls="tela-placar" aria-selected="false" tabindex="-1">Placar</button>
-          <button class="aba" role="tab" id="aba-operacao" aria-controls="tela-operacao" aria-selected="false" tabindex="-1">Operação</button>
-        </div>
-        <div class="tela">
-          <div class="tela-barra" aria-hidden="true"><i></i><i></i><i></i><span id="tela-endereco">demonstracao.hikari.test/challenges</span></div>
-          <div role="tabpanel" id="tela-desafios" aria-labelledby="aba-desafios" data-endereco="demonstracao.hikari.test/challenges">
-            <img src="img/produto/desafios.jpg" alt="Um desafio aberto: a pergunta, a hipótese do caso, o envio da flag e a dica" width="2560" height="1600">
-          </div>
-          <div role="tabpanel" id="tela-siem" aria-labelledby="aba-siem" data-endereco="demonstracao.hikari.test/hikari/kibana/app/dashboards" hidden>
-            <img src="img/produto/siem.jpg" alt="Painel do SIEM no Kibana com eventos por fonte, severidade e autenticações ao longo do tempo" width="2560" height="1600" loading="lazy">
-          </div>
-          <div role="tabpanel" id="tela-placar" aria-labelledby="aba-placar" data-endereco="demonstracao.hikari.test/hikari/live" hidden>
-            <img src="img/produto/placar.jpg" alt="Placar da prova com pódio e classificação das equipes" width="2560" height="1600" loading="lazy">
-          </div>
-          <div role="tabpanel" id="tela-operacao" aria-labelledby="aba-operacao" data-endereco="demonstracao.hikari.test/admin/hikari/competitions" hidden>
-            <img src="img/produto/operacao.jpg" alt="Controle da prova para a organização, com prazo, pausa e encerramento" width="2560" height="1600" loading="lazy">
-          </div>
+          <div><strong>Para quem organiza</strong><p>Desafios em fases e visão do progresso das equipes.</p></div>
+          <div><strong>Para quem avalia pesquisa</strong><p>Método e resultados publicados no SBSeg 2025.</p></div>
         </div>
       </div>
     </section>
@@ -473,111 +387,18 @@
       </div>
     </section>
 
-    <section id="demonstracoes">
-      <div class="moldura">
-        <div class="abertura-secao">
-          <p class="rotulo">Demonstrações</p>
-          <h2>A plataforma <span>em uso</span>.</h2>
-          <p class="lead">Cinco vídeos curtos na Aurora Telecom, com narração e legendas em português.</p>
-        </div>
-        <div class="demos">
-          <article class="demo demo--destaque">
-            <video controls preload="none" poster="assets/demos/posters/competidor.jpg">
-              <source src="assets/demos/hikari-demo-competidor.webm" type="video/webm">
-              <track kind="captions" src="assets/demos/captions/competidor.vtt" srclang="pt-BR" label="Português">
-            </video>
-            <div><h3>Da hipótese à flag</h3><p>Uma competidora erra pela pergunta óbvia, refaz a pergunta no SIEM, acerta e usa a dica do desafio seguinte.</p></div>
-          </article>
-          <article class="demo">
-            <video controls preload="none" poster="assets/demos/posters/siem.jpg">
-              <source src="assets/demos/hikari-demo-siem.webm" type="video/webm">
-              <track kind="captions" src="assets/demos/captions/siem.vtt" srclang="pt-BR" label="Português">
-            </video>
-            <div><h3>Investigar no SIEM</h3><p>A entrada do SIEM, os atalhos de caça, a busca em KQL, o pivô entre fontes e o painel.</p></div>
-          </article>
-          <article class="demo">
-            <video controls preload="none" poster="assets/demos/posters/placar.jpg">
-              <source src="assets/demos/hikari-demo-placar.webm" type="video/webm">
-              <track kind="captions" src="assets/demos/captions/placar.vtt" srclang="pt-BR" label="Português">
-            </video>
-            <div><h3>O placar ao vivo</h3><p>O pódio, a classificação com um só critério de desempate, a evolução e os destaques.</p></div>
-          </article>
-          <article class="demo">
-            <video controls preload="none" poster="assets/demos/posters/operacao.jpg">
-              <source src="assets/demos/hikari-demo-operacao.webm" type="video/webm">
-              <track kind="captions" src="assets/demos/captions/operacao.vtt" srclang="pt-BR" label="Português">
-            </video>
-            <div><h3>Operar uma edição</h3><p>A biblioteca de desafios, o agendamento, o controle da prova e as estatísticas.</p></div>
-          </article>
-          <article class="demo">
-            <video controls preload="none" poster="assets/demos/posters/pesquisa.jpg">
-              <source src="assets/demos/hikari-demo-pesquisa.webm" type="video/webm">
-              <track kind="captions" src="assets/demos/captions/pesquisa.vtt" srclang="pt-BR" label="Português">
-            </video>
-            <div><h3>Depois da prova</h3><p>A solução comentada, o questionário, o certificado verificável e a exportação para estudo.</p></div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="engenharia" class="faixa">
-      <div class="moldura">
-        <div class="abertura-secao">
-          <p class="rotulo">Engenharia de prova nacional</p>
-          <h2>Evidência testada antes da <span>largada</span>.</h2>
-          <p class="lead">Verificações automáticas examinam respostas, fases e fluxos da aplicação numa instalação de ensaio antes da competição.</p>
-        </div>
-        <div class="garantias">
-          <article class="cartao garantia">
-            <h3>Todo desafio tem resposta</h3>
-            <p>O verificador recalcula as respostas sobre a evidência do cenário e confere se as dicas apontam para os campos necessários.</p>
-          </article>
-          <article class="cartao garantia">
-            <h3>Respostas estáveis do início ao fim</h3>
-            <p>Cada fase acrescenta evidências e preserva as respostas já dadas. Cada desafio abre junto com a própria evidência.</p>
-          </article>
-          <article class="cartao garantia">
-            <h3>Verificada a cada versão</h3>
-            <p>Uma suíte automática percorre cadastro, equipes, desafios, SIEM, placar, certificado e análise de dados antes de cada publicação.</p>
-          </article>
-          <article class="cartao garantia">
-            <h3>Um só critério de desempate</h3>
-            <p>Pontos e, no empate, quem chegou antes àquela pontuação. Tela cheia, pódio e placar oficial seguem a mesma ordem.</p>
-          </article>
-          <article class="cartao garantia">
-            <h3>Operação a um clique</h3>
-            <p>Prazo, pausa, extensão e encerramento a um clique, com registro de cada ação e ponto de restauração ensaiado.</p>
-          </article>
-          <article class="cartao garantia">
-            <h3>Aprender depois da prova</h3>
-            <p>Solução comentada em cada desafio, questionário curto e certificado nominal com código de verificação.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
     <section id="provas">
       <div class="moldura">
         <div class="abertura-secao">
           <p class="rotulo">Provas conduzidas</p>
           <h2>Onde o setor <span>treina</span>.</h2>
-          <p class="lead">O Hikari conduziu o CTF do RESEG, exercício setorial de cibersegurança promovido pela Anatel, e a arena técnica da 1ª Ciber Week Brisanet.</p>
+          <p class="lead">O Hikari conduziu o CTF do RESEG 2025, exercício setorial de cibersegurança promovido pela Anatel.</p>
         </div>
         <div class="provas">
-          <article class="cartao prova prova--destaque">
-            <p class="rotulo rotulo--ouro">15 de outubro de 2026</p>
-            <h3>1ª Ciber Week Brisanet</h3>
-            <p>Trinta e seis equipes e 48 inscritos em cinco horas e meia de prova, com 165 desafios, 65 deles resolvidos ao menos uma vez, e 20.505 consultas ao SIEM.</p>
-          </article>
-          <article class="cartao prova">
-            <p class="rotulo">26 de agosto de 2026</p>
-            <h3>RESEG 2026</h3>
-            <p>Treze equipes e 76 inscritos numa janela única de quatro horas, com 125 desafios, todos resolvidos ao menos uma vez, e 54.698 consultas ao SIEM.</p>
-          </article>
           <article class="cartao prova">
             <p class="rotulo">14 de agosto de 2025</p>
             <h3>RESEG 2025</h3>
-            <p>O CTF do exercício setorial rodou na versão antecessora da plataforma, com profissionais de sete organizações do setor.</p>
+            <p>O CTF do exercício setorial rodou no Hikari, com profissionais de sete organizações do setor.</p>
           </article>
         </div>
         <div class="numeros" id="resultados">
@@ -587,32 +408,6 @@
           <div class="cartao numero-bloco"><strong>&gt;4,2</strong><p>nota média, de 1 a 5, para a eficácia no aprendizado</p></div>
         </div>
         <p class="fonte">Avaliação publicada no SBSeg 2025, com edições entre novembro de 2024 e abril de 2025.</p>
-      </div>
-    </section>
-
-    <section id="implantacao" class="faixa">
-      <div class="moldura">
-        <div class="abertura-secao">
-          <p class="rotulo">Implantação</p>
-          <h2>Do jeito que a sua <span>organização</span> precisa.</h2>
-        </div>
-        <div class="modos">
-          <article class="cartao">
-            <h3>Na nuvem, conduzida por nós</h3>
-            <p>O Time Hikari sobe o ambiente, carrega o cenário, ensaia com a organização e acompanha o dia da prova.</p>
-          </article>
-          <article class="cartao">
-            <h3>Na sua infraestrutura</h3>
-            <p>Uma única máquina reúne plataforma, pipeline de eventos e SIEM. O Kibana fica atrás do controle de acesso da plataforma.</p>
-          </article>
-          <article class="cartao">
-            <h3>Com cenário sob medida</h3>
-            <p>Cenários do seu setor, com respostas conferidas por código, ou o acervo já usado nas competições nacionais.</p>
-          </article>
-        </div>
-        <div class="acoes">
-          <a class="botao botao--primario" href="#contato">Conversar sobre implantação</a>
-        </div>
       </div>
     </section>
 
@@ -659,7 +454,7 @@
         <ul class="integrantes">
           <li>Lourenço Alves Pereira Júnior <small>coordenação</small></li>
           <li>César Marcondes</li>
-          <li>Sidnei Barbieri <small>versão atual da plataforma</small></li>
+          <li>Sidnei Barbieri</li>
           <li>Leonardo Chahud</li>
           <li>Ágney Lopes Roth Ferraz</li>
           <li>Leonardo Vaz de Meneses</li>
@@ -673,7 +468,7 @@
         <div>
           <p class="rotulo">Contato</p>
           <h2 style="margin:1rem 0 1.3rem">Vamos levar o Hikari <span>até você</span>.</h2>
-          <p class="lead">Licenciamento, implantação, cenários sob medida ou imprensa. Conte o que sua organização precisa e o Time Hikari responde.</p>
+          <p class="lead">Conte o que sua organização precisa.</p>
         </div>
         <form class="cartao formulario" id="formulario-contato" novalidate>
           <div class="campos">
@@ -721,42 +516,14 @@
 
   <footer class="rodape">
     <div class="moldura">
-      <span class="marca"><img src="img/emblema.png" alt="" width="22" height="22">Time Hikari · Instituto Tecnológico de Aeronáutica · 2026</span>
+      <span class="marca"><img src="img/emblema.png" alt="" width="22" height="22">Time Hikari · Instituto Tecnológico de Aeronáutica · 2025</span>
       <nav aria-label="Rodapé">
-        <a href="#demonstracoes">Demonstrações</a>
+        <a href="#como-funciona">Como funciona</a>
         <a href="https://sol.sbc.org.br/index.php/sbseg/article/view/36637" target="_blank" rel="noopener">Artigo</a>
         <a href="#contato">Contato</a>
       </nav>
     </div>
   </footer>
-
-  <script>
-    const abas = [...document.querySelectorAll('[role="tab"]')];
-    const endereco = document.getElementById("tela-endereco");
-
-    function mostrar(abaEscolhida) {
-      for (const aba of abas) {
-        const escolhida = aba === abaEscolhida;
-        aba.setAttribute("aria-selected", String(escolhida));
-        aba.tabIndex = escolhida ? 0 : -1;
-        document.getElementById(aba.getAttribute("aria-controls")).hidden = !escolhida;
-      }
-      endereco.textContent = document.getElementById(abaEscolhida.getAttribute("aria-controls")).dataset.endereco;
-    }
-
-    function navegarComSetas(evento) {
-      const passo = { ArrowRight: 1, ArrowLeft: -1 }[evento.key];
-      if (!passo) return;
-      const proxima = abas[(abas.indexOf(evento.currentTarget) + passo + abas.length) % abas.length];
-      proxima.focus();
-      mostrar(proxima);
-    }
-
-    for (const aba of abas) {
-      aba.addEventListener("click", () => mostrar(aba));
-      aba.addEventListener("keydown", navegarComSetas);
-    }
-  </script>
 
   <script>
     // O contato aparece somente quando a pessoa prepara a mensagem.

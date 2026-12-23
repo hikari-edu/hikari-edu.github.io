@@ -6,10 +6,3 @@ _site
 .bundle
 node_modules
 output/
-
-
-# Documento privado de submissão.
-/minicurso/proposta*
-
-# Brutos da produção dos vídeos: cenas gravadas e narração.
-producao-videos/saida/
